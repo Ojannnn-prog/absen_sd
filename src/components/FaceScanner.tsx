@@ -146,7 +146,7 @@ export default function FaceScanner({
               studentCode: s.studentCode,
               gender: s.gender,
               classGroup: s.classGroup || undefined,
-              descriptor: new Float32Array(s.faceDescriptor),
+              descriptor: new Float32Array(s.faceDescriptor as unknown as number[]),
               photo: s.facePhoto,
             });
           }

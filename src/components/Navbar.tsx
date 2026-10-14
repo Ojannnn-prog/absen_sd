@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { LogOut, Menu, X, Home, BookOpen, Users, AlertTriangle, GraduationCap, QrCode, Library, Bot, Sparkles, Smartphone } from "lucide-react";
+import { LogOut, Menu, X, Home, BookOpen, Users, AlertTriangle, GraduationCap, QrCode, Library, Bot, Sparkles, Smartphone, Gamepad2, Layers } from "lucide-react";
 import toast from "react-hot-toast";
 import ActivePing from "./ActivePing";
 
@@ -86,6 +86,12 @@ export default function Navbar({ role }: { role: string | null }) {
           </a>
           <a href="/student/course" onClick={() => setIsOpen(false)} className="flex items-center gap-2 py-2 px-4 rounded-xl hover:bg-[var(--theme-primary,var(--color-primary))]/10 hover:text-[var(--theme-primary,var(--color-primary))] text-gray-700 font-bold transition-colors">
             <BookOpen className="w-5 h-5 text-[var(--theme-primary,var(--color-primary))]" /> Ruang Belajar
+          </a>
+          <a href="/student/games" onClick={() => setIsOpen(false)} className="flex items-center gap-2 py-2 px-4 rounded-xl hover:bg-amber-50 hover:text-amber-700 text-gray-700 font-bold transition-colors">
+            <Gamepad2 className="w-5 h-5 text-amber-500" /> Game Koding
+          </a>
+          <a href="/student/flashcards" onClick={() => setIsOpen(false)} className="flex items-center gap-2 py-2 px-4 rounded-xl hover:bg-cyan-50 hover:text-cyan-700 text-gray-700 font-bold transition-colors">
+            <Layers className="w-5 h-5 text-cyan-600" /> Flash Card
           </a>
           <a href="/student/ai-lab" onClick={() => setIsOpen(false)} className="flex items-center gap-2 py-2 px-4 rounded-xl hover:bg-violet-50 hover:text-violet-700 text-gray-700 font-bold transition-colors">
             <Sparkles className="w-5 h-5 text-violet-600" /> Lab Maya

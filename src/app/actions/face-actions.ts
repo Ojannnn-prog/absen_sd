@@ -1,6 +1,6 @@
 "use server";
 
-import prisma from "@/lib/prisma";
+import prisma, { Prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { revalidatePath } from "next/cache";
 
@@ -96,7 +96,7 @@ export async function deleteStudentFace(studentId: string) {
     await prisma.student.update({
       where: { id: studentId },
       data: {
-        faceDescriptor: null,
+        faceDescriptor: Prisma.DbNull,
         facePhoto: null,
         faceEnrolledAt: null,
       }
