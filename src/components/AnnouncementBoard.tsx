@@ -11,20 +11,33 @@ export default async function AnnouncementBoard() {
     take: 3,
   });
 
-  // Top students statistic
-  const topStudents = await prisma.student.findMany({
-    take: 3,
-    include: {
+  // Top students statistic: Urutkan dari jumlah Hadir terbanyak ke terkecil (descending)
+  const allStudents = await prisma.student.findMany({
+    select: {
+      id: true,
+      name: true,
+      studentCode: true,
       _count: {
-        select: { attendances: { where: { status: "Hadir" } } }
-      }
+        select: {
+          attendances: {
+            where: { status: "Hadir" },
+          },
+        },
+      },
     },
-    orderBy: {
-      attendances: {
-        _count: "desc"
-      }
-    }
   });
+
+  const topStudents = allStudents
+    .filter((student) => student._count.attendances > 0)
+    .sort((a, b) => {
+      // 1. Urutkan berdasarkan jumlah Hadir terbesar ke terkecil (descending)
+      if (b._count.attendances !== a._count.attendances) {
+        return b._count.attendances - a._count.attendances;
+      }
+      // 2. Jika sama-sama rajin, urutkan nama secara alfabetis A-Z
+      return a.name.localeCompare(b.name, "id");
+    })
+    .slice(0, 3);
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
