@@ -77,6 +77,13 @@ export default function TeacherDashboardClient({ teacher, students, stats, annou
 
             <div className="flex flex-wrap gap-2 w-full md:w-auto justify-center">
               <Link
+                href="/teacher/raport"
+                className="btn bg-white/15 hover:bg-white/25 text-white border border-white/25 px-5 py-3 rounded-xl font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer"
+              >
+                <Award className="w-5 h-5 text-amber-300" />
+                <span>Raport Nilai LMS</span>
+              </Link>
+              <Link
                 href="/teacher/scanner"
                 className="btn bg-amber-400 hover:bg-amber-500 text-gray-900 px-5 py-3 rounded-xl font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-400/20 transition-all cursor-pointer"
               >

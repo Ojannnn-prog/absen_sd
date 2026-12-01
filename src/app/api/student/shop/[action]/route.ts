@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
-import prisma from "@/lib/prisma";
+import prisma, { Prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { isSameOrigin } from "@/lib/security";
+import { calculateStudentPoints } from "@/lib/points";
 
 const AVAILABLE_TITLES = new Set([
   "Sang Jagoan",
@@ -40,27 +41,6 @@ export async function POST(
       return NextResponse.json({ error: "Invalid action" }, { status: 400 });
     }
 
-    // Fetch latest student data to get points
-    const student = await prisma.student.findUnique({
-      where: { id: session.id },
-      include: {
-        attendances: true,
-        studentProgress: true,
-        quizAttempts: true,
-      }
-    });
-
-    if (!student) {
-      return NextResponse.json({ error: "Student not found" }, { status: 404 });
-    }
-
-    const attendancePoints = student.attendances.length * 2;
-    const progressPoints = student.studentProgress.length * 5;
-    const passedQuizzes = student.quizAttempts.filter((q) => q.passed).length;
-    const quizPoints = passedQuizzes * 10;
-    const totalScore = attendancePoints + progressPoints + quizPoints;
-    const currentPoints = totalScore - student.spentPoints;
-
     if (action === "title") {
       const body = await request.json();
       const { title } = body;
@@ -68,22 +48,56 @@ export async function POST(
       if (typeof title !== "string" || !AVAILABLE_TITLES.has(title)) {
         return NextResponse.json({ error: "Titel tidak valid" }, { status: 400 });
       }
-      if (student.unlockedTitles.includes(title)) {
-        return NextResponse.json({ error: "Titel sudah dimiliki" }, { status: 400 });
-      }
-      if (currentPoints < 5) {
-        return NextResponse.json({ error: "Poin tidak cukup" }, { status: 400 });
-      }
 
-      await prisma.student.update({
-        where: { id: student.id },
-        data: {
-          spentPoints: student.spentPoints + 5,
-          unlockedTitles: { push: title }
+      const txResult = await prisma.$transaction(async (tx) => {
+        const student = await tx.student.findUnique({
+          where: { id: session.id },
+          include: {
+            attendances: true,
+            studentProgress: true,
+            quizAttempts: true,
+          },
+        });
+
+        if (!student) return { status: 404 as const, error: "Student not found" };
+        if (student.unlockedTitles.includes(title)) {
+          return { status: 400 as const, error: "Titel sudah dimiliki" };
         }
-      });
+
+        const { rawBalance } = calculateStudentPoints(student);
+        if (rawBalance < 5) {
+          return { status: 400 as const, error: "Poin tidak cukup" };
+        }
+
+        await tx.student.update({
+          where: { id: student.id },
+          data: {
+            spentPoints: { increment: 5 },
+            unlockedTitles: { push: title },
+          },
+        });
+
+        return { status: 200 as const };
+      }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
+
+      if (txResult.status !== 200) {
+        return NextResponse.json({ error: txResult.error }, { status: txResult.status });
+      }
 
       return NextResponse.json({ success: true });
+    }
+
+    const student = await prisma.student.findUnique({
+      where: { id: session.id },
+      select: {
+        id: true,
+        unlockedTitles: true,
+        avatarUnlocked: true,
+      }
+    });
+
+    if (!student) {
+      return NextResponse.json({ error: "Student not found" }, { status: 404 });
     }
 
     if (action === "equip") {
@@ -103,20 +117,40 @@ export async function POST(
     }
 
     if (action === "avatar-pass") {
-      if (student.avatarUnlocked) {
-        return NextResponse.json({ error: "Sudah memiliki Avatar Pass" }, { status: 400 });
-      }
-      if (currentPoints < 10) {
-        return NextResponse.json({ error: "Poin tidak cukup" }, { status: 400 });
-      }
+      const txResult = await prisma.$transaction(async (tx) => {
+        const freshStudent = await tx.student.findUnique({
+          where: { id: session.id },
+          include: {
+            attendances: true,
+            studentProgress: true,
+            quizAttempts: true,
+          },
+        });
 
-      await prisma.student.update({
-        where: { id: student.id },
-        data: {
-          spentPoints: student.spentPoints + 10,
-          avatarUnlocked: true
+        if (!freshStudent) return { status: 404 as const, error: "Student not found" };
+        if (freshStudent.avatarUnlocked) {
+          return { status: 400 as const, error: "Sudah memiliki Avatar Pass" };
         }
-      });
+
+        const { rawBalance } = calculateStudentPoints(freshStudent);
+        if (rawBalance < 10) {
+          return { status: 400 as const, error: "Poin tidak cukup" };
+        }
+
+        await tx.student.update({
+          where: { id: freshStudent.id },
+          data: {
+            spentPoints: { increment: 10 },
+            avatarUnlocked: true,
+          },
+        });
+
+        return { status: 200 as const };
+      }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
+
+      if (txResult.status !== 200) {
+        return NextResponse.json({ error: txResult.error }, { status: txResult.status });
+      }
 
       return NextResponse.json({ success: true });
     }

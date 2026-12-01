@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { isValidClassGroup } from "@/lib/security";
+import { calculateStudentPoints } from "@/lib/points";
 
 export const dynamic = 'force-dynamic';
 
@@ -46,17 +47,10 @@ export async function GET(request: Request) {
       }
     });
 
-    const leaderboard = students.map((student) => {
-      const attendancePoints = student.attendances.length * 2;
-      const progressPoints = student.studentProgress.length * 5;
-      const passedQuizzes = student.quizAttempts.filter((q) => q.passed).length;
-      const quizPoints = passedQuizzes * 10;
-      
-      const totalScore = attendancePoints + progressPoints + quizPoints;
-      const currentBalance = totalScore - student.spentPoints;
+    const leaderboardRaw = students.map((student) => {
+      const { totalScore } = calculateStudentPoints(student);
 
       return {
-        id: student.id,
         name: student.name,
         gender: student.gender,
         classGroup: student.classGroup,
@@ -64,11 +58,16 @@ export async function GET(request: Request) {
         activeTitle: student.activeTitle,
         avatarConfig: student.avatarConfig,
         totalScore,
-        currentBalance,
       };
     });
 
-    leaderboard.sort((a, b) => b.totalScore - a.totalScore);
+    leaderboardRaw.sort((a, b) => b.totalScore - a.totalScore);
+
+    // Jangan mengekspos ID internal DB maupun currentBalance secara publik
+    const leaderboard = leaderboardRaw.map((entry, idx) => ({
+      id: `lb-${idx + 1}`,
+      ...entry,
+    }));
 
     return NextResponse.json({
       leaderboard,

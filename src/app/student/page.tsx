@@ -16,6 +16,7 @@ import AvatarFrame from "@/components/AvatarFrame";
 import StudentReportButton from "@/components/StudentReportButton";
 import LeaderboardView from "@/components/LeaderboardView";
 import { getLevelInfo } from "@/lib/leveling";
+import { calculateStudentPoints } from "@/lib/points";
 
 export default async function StudentDashboard() {
   const session = await getSession();
@@ -62,12 +63,12 @@ export default async function StudentDashboard() {
   const presentCount = student.attendances.filter(a => a.status === 'Hadir').length;
   const isProPlayer = presentCount > 3;
   
-  const attendancePoints = student.attendances.length * 2;
-  const progressPoints = student.studentProgress.length * 5;
-  const passedQuizzes = student.quizAttempts.filter((q) => q.passed).length;
-  const quizPoints = passedQuizzes * 10;
-  const totalScore = attendancePoints + progressPoints + quizPoints;
-  const currentPoints = totalScore - student.spentPoints;
+  const { totalScore, currentPoints } = calculateStudentPoints(student);
+
+
+
+
+
   const levelInfo = getLevelInfo(totalScore);
 
   const avatarUrl = getAvatarUrl(

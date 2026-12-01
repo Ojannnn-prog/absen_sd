@@ -117,6 +117,9 @@ export async function updateStudentByTeacher(id: string, data: {
     };
 
     if (data.password && data.password.trim() !== "") {
+      if (data.password.trim().length < 6) {
+        return { success: false, message: "Password minimal 6 karakter" };
+      }
       updateData.password = await hashPassword(data.password.trim());
     }
 

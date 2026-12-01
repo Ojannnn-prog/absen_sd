@@ -1,6 +1,6 @@
 "use server";
 
-import prisma from "@/lib/prisma";
+import prisma, { Prisma, isTransientConnectionError } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { revalidatePath } from "next/cache";
 
@@ -94,68 +94,98 @@ export async function claimDailyFlashCard(): Promise<ClaimResult> {
 
     const todayWib = getTodayWibString();
 
-    // 1. Ambil semua kartu yang sudah dimiliki siswa
-    const existingCards = await prisma.studentCardCollection.findMany({
-      where: { studentId: session.id },
-    });
+    const runClaimTransaction = () =>
+      prisma.$transaction(
+        async (tx) => {
+          // 1. Ambil semua kartu yang sudah dimiliki siswa
+          const existingCards = await tx.studentCardCollection.findMany({
+            where: { studentId: session.id },
+          });
 
-    // 2. Periksa apakah sudah ada klaim di hari kalender hari ini (WIB)
-    const alreadyClaimed = existingCards.some((c) => {
-      return getTodayWibString(c.unlockedAt) === todayWib;
-    });
+          // 2. Periksa apakah sudah ada klaim di hari kalender hari ini (WIB)
+          const alreadyClaimed = existingCards.some((c) => {
+            return getTodayWibString(c.unlockedAt) === todayWib;
+          });
 
-    if (alreadyClaimed) {
-      return {
-        success: false,
-        message: "Kamu sudah mengklaim kartu hari ini! Datang lagi besok untuk membuka kartu misteri selanjutnya.",
-      };
-    }
+          if (alreadyClaimed) {
+            return {
+              success: false,
+              message:
+                "Kamu sudah mengklaim kartu hari ini! Datang lagi besok untuk membuka kartu misteri selanjutnya.",
+            };
+          }
 
-    // 3. Periksa apakah seluruh 30 kartu sudah lengkap
-    if (existingCards.length >= 30) {
-      return {
-        success: false,
-        message: "Luar biasa! Seluruh 30 kartu koleksi IT sudah lengkap terkumpul di albummu!",
-      };
-    }
+          // 3. Periksa apakah seluruh 30 kartu sudah lengkap
+          if (existingCards.length >= 30) {
+            return {
+              success: false,
+              message:
+                "Luar biasa! Seluruh 30 kartu koleksi IT sudah lengkap terkumpul di albummu!",
+            };
+          }
 
-    // 4. Cari kartu yang masih terkunci (Pool Gacha)
-    const ownedIds = new Set(existingCards.map((c) => c.cardId));
-    const availableIds: number[] = [];
-    for (let i = 1; i <= 30; i++) {
-      if (!ownedIds.has(i)) {
-        availableIds.push(i);
+          // 4. Cari kartu yang masih terkunci (Pool Gacha)
+          const ownedIds = new Set(existingCards.map((c) => c.cardId));
+          const availableIds: number[] = [];
+          for (let i = 1; i <= 30; i++) {
+            if (!ownedIds.has(i)) {
+              availableIds.push(i);
+            }
+          }
+
+          if (availableIds.length === 0) {
+            return {
+              success: false,
+              message: "Semua kartu sudah berhasil kamu miliki!",
+            };
+          }
+
+          // 5. Pilih 1 kartu secara acak murni dari kumpulan kartu terkunci
+          const randomIndex = Math.floor(Math.random() * availableIds.length);
+          const chosenCardId = availableIds[randomIndex];
+
+          // 6. Simpan ke database secara atomik
+          await tx.studentCardCollection.create({
+            data: {
+              studentId: session.id,
+              cardId: chosenCardId,
+              unlockedAt: new Date(),
+            },
+          });
+
+          return {
+            success: true,
+            newCardId: chosenCardId,
+            message: "Hore! Kamu berhasil membuka Kartu Koleksi baru!",
+          };
+        },
+        {
+          isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
+          maxWait: 20000,
+          timeout: 20000,
+        }
+      );
+
+    let txResult: ClaimResult;
+    try {
+      txResult = await runClaimTransaction();
+    } catch (firstErr) {
+      if (isTransientConnectionError(firstErr)) {
+        await new Promise((resolve) => setTimeout(resolve, 400));
+        txResult = await runClaimTransaction();
+      } else {
+        throw firstErr;
       }
     }
 
-    if (availableIds.length === 0) {
-      return {
-        success: false,
-        message: "Semua kartu sudah berhasil kamu miliki!",
-      };
+    if (!txResult.success) {
+      return txResult;
     }
-
-    // 5. Pilih 1 kartu secara acak murni dari kumpulan kartu terkunci
-    const randomIndex = Math.floor(Math.random() * availableIds.length);
-    const chosenCardId = availableIds[randomIndex];
-
-    // 6. Simpan ke database (Prisma atomic insert)
-    await prisma.studentCardCollection.create({
-      data: {
-        studentId: session.id,
-        cardId: chosenCardId,
-        unlockedAt: new Date(),
-      },
-    });
 
     revalidatePath("/student/flashcards");
     revalidatePath("/student");
 
-    return {
-      success: true,
-      newCardId: chosenCardId,
-      message: "Hore! Kamu berhasil membuka Kartu Koleksi baru!",
-    };
+    return txResult;
   } catch (error) {
     console.error("Gagal melakukan klaim flash card harian:", error);
     return {

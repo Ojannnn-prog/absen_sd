@@ -2,6 +2,10 @@
 
 import prisma from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
+import { consumeActionRateLimit, getClientAddressFromHeaders } from "@/lib/rate-limit";
+
+const ALLOWED_REVIEW_ROLES = new Set(["Wali Murid", "Guru", "Siswa", "Masyarakat", "Pengguna"]);
 
 export type AppMarketplaceStats = {
   totalDownloads: number;
@@ -81,9 +85,20 @@ export async function getAppMarketplaceData(): Promise<{
 
 export async function recordAppDownload(): Promise<{ success: boolean; newTotal: number }> {
   try {
+    const reqHeaders = await headers();
+    const clientIp = getClientAddressFromHeaders(reqHeaders);
+    const userAgent = (reqHeaders.get("user-agent") || "Browser/Client").slice(0, 200);
+
+    const limit = consumeActionRateLimit(`download:${clientIp}`, 5, 10 * 60 * 1000);
+    if (!limit.allowed) {
+      const count = await prisma.appDownloadLog.count();
+      return { success: true, newTotal: BASE_DOWNLOAD_COUNT + count };
+    }
+
     await prisma.appDownloadLog.create({
       data: {
-        userAgent: "Browser/Client",
+        ipAddress: clientIp,
+        userAgent,
       },
     });
 
@@ -104,10 +119,21 @@ export async function submitAppReview(data: {
   comment: string;
 }): Promise<{ success: boolean; error?: string }> {
   try {
-    const trimmedName = data.name?.trim();
-    const trimmedComment = data.comment?.trim();
-    const rating = Math.min(5, Math.max(1, Number(data.rating) || 5));
-    const role = data.role?.trim() || "Wali Murid";
+    const reqHeaders = await headers();
+    const clientIp = getClientAddressFromHeaders(reqHeaders);
+    const limit = consumeActionRateLimit(`review:${clientIp}`, 3, 15 * 60 * 1000);
+    if (!limit.allowed) {
+      return {
+        success: false,
+        error: `Terlalu banyak kiriman ulasan. Silakan tunggu ${limit.retryAfter} detik lagi.`,
+      };
+    }
+
+    const trimmedName = data.name?.trim().slice(0, 60);
+    const trimmedComment = data.comment?.trim().slice(0, 500);
+    const rating = Math.min(5, Math.max(1, Math.round(Number(data.rating) || 5)));
+    const rawRole = data.role?.trim() || "Wali Murid";
+    const role = ALLOWED_REVIEW_ROLES.has(rawRole) ? rawRole : "Pengguna";
 
     if (!trimmedName || trimmedName.length < 2) {
       return { success: false, error: "Nama pengulas minimal 2 karakter." };
@@ -132,7 +158,7 @@ export async function submitAppReview(data: {
     console.error("Error submitting review:", error);
     return {
       success: false,
-      error: error instanceof Error ? error.message : "Gagal mengirim ulasan.",
+      error: "Gagal mengirim ulasan.",
     };
   }
 }

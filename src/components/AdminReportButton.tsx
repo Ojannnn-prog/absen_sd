@@ -7,6 +7,7 @@ import autoTable from "jspdf-autotable";
 import { format } from "date-fns";
 import { id as localeId } from "date-fns/locale";
 import toast from "react-hot-toast";
+import { calculateStudentPoints } from "@/lib/points";
 
 interface Props {
   students: any[];
@@ -46,11 +47,7 @@ export default function AdminReportButton({ students, className }: Props) {
         const presentCount = s.attendances?.filter((a:any) => a.status === 'Hadir').length || 0;
         const izinCount = s.attendances?.filter((a:any) => a.status === 'Izin').length || 0;
         const alphaCount = s.attendances?.filter((a:any) => a.status !== 'Hadir' && a.status !== 'Izin').length || 0;
-        const attendancePoints = (s.attendances?.length || 0) * 2;
-        const progressPoints = (s.studentProgress?.length || 0) * 5;
-        const passedQuizzes = s.quizAttempts?.filter((q:any) => q.passed).length || 0;
-        const quizPoints = passedQuizzes * 10;
-        const totalScore = attendancePoints + progressPoints + quizPoints;
+        const { totalScore } = calculateStudentPoints(s);
         
         // Calculate attendance %
         const attPercent = s.attendances && s.attendances.length > 0 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Users, Search, Plus, Trash2, Edit2, QrCode, ArrowLeft, Loader2, X, Eye, EyeOff, ShieldCheck, Download, FileSpreadsheet, FileText, AlertCircle, AlertTriangle, Trophy, Camera } from "lucide-react";
+import { Users, Search, Plus, Trash2, Edit2, QrCode, ArrowLeft, Loader2, X, Eye, EyeOff, ShieldCheck, Download, FileSpreadsheet, FileText, AlertCircle, AlertTriangle, Trophy, Camera, Award } from "lucide-react";
 import toast from "react-hot-toast";
 import Link from "next/link";
 import StudentQR from "@/components/StudentQR";
@@ -407,6 +407,13 @@ export default function TeacherStudentClient({ teacher, initialStudents, totalRe
             buttonLabel={`Report Bulanan (6${classGroup})`}
             buttonClassName="btn bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 shadow-md shadow-indigo-600/20 cursor-pointer"
           />
+          <Link
+            href="/teacher/raport"
+            className="btn bg-amber-500 hover:bg-amber-600 text-white px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 shadow-md shadow-amber-500/20 transition-all"
+          >
+            <Award className="w-4 h-4" />
+            <span>Raport LMS</span>
+          </Link>
           <button
             onClick={() => {
               setNewCredentials(null);

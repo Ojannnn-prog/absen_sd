@@ -15,6 +15,7 @@ export default function AdminResourcesClient({ initialResources }: { initialReso
 
   // Form states
   const [title, setTitle] = useState("");
+  const [subject, setSubject] = useState("");
   const [type, setType] = useState("Text");
   const [description, setDescription] = useState("");
   const [driveUrl, setDriveUrl] = useState("");
@@ -22,6 +23,7 @@ export default function AdminResourcesClient({ initialResources }: { initialReso
 
   const resetForm = () => {
     setTitle("");
+    setSubject("");
     setType("Text");
     setDescription("");
     setDriveUrl("");
@@ -32,6 +34,7 @@ export default function AdminResourcesClient({ initialResources }: { initialReso
 
   const handleEditClick = (res: any) => {
     setTitle(res.title);
+    setSubject(res.subject || "");
     setType(res.type);
     setDescription(res.description || "");
     setDriveUrl(res.driveUrl || "");
@@ -99,6 +102,7 @@ export default function AdminResourcesClient({ initialResources }: { initialReso
 
     const dataPayload = {
       title,
+      subject: subject.trim() || undefined,
       type,
       description,
       driveUrl: type === "Quiz" ? "" : formattedUrl,
@@ -220,6 +224,29 @@ export default function AdminResourcesClient({ initialResources }: { initialReso
               </div>
             </div>
             
+            <div>
+              <label className="block text-sm font-semibold text-gray-700 mb-1">
+                Mata Pelajaran <span className="text-xs font-normal text-gray-400">(Untuk label di Rapor Nilai LMS)</span>
+              </label>
+              <input
+                type="text"
+                list="subject-presets"
+                value={subject}
+                onChange={e => setSubject(e.target.value)}
+                className="w-full px-4 py-2 border rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none"
+                placeholder="Misal: Informatika & AI, Matematika, Bahasa Indonesia, IPAS..."
+              />
+              <datalist id="subject-presets">
+                <option value="Informatika & Koding" />
+                <option value="Matematika" />
+                <option value="Bahasa Indonesia" />
+                <option value="IPAS (IPA & IPS)" />
+                <option value="Pendidikan Pancasila" />
+                <option value="Bahasa Inggris" />
+                <option value="Seni & Budaya" />
+              </datalist>
+            </div>
+
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-1">Deskripsi Singkat</label>
               <input 
@@ -370,6 +397,9 @@ export default function AdminResourcesClient({ initialResources }: { initialReso
                 <p className="text-xs sm:text-sm text-gray-500 break-words line-clamp-2">{res.description}</p>
                 <div className="flex flex-wrap gap-2 mt-2">
                   <span className={`text-xs font-bold px-2 py-1 rounded-md uppercase ${res.type === 'Quiz' ? 'bg-red-100 text-red-700' : 'bg-gray-100 text-gray-600'}`}>{res.type}</span>
+                  {res.subject && (
+                    <span className="text-xs font-bold px-2 py-1 bg-indigo-50 text-indigo-700 rounded-md">📚 {res.subject}</span>
+                  )}
                   <span className="text-xs font-bold px-2 py-1 bg-blue-50 text-blue-600 rounded-md">⏳ {res.type === 'Quiz' ? '30' : res.durationMins} Menit</span>
                   {res.type === 'Quiz' && (
                      <span className="text-xs font-bold px-2 py-1 bg-amber-50 text-amber-600 rounded-md">{res.questions?.length || 0} Soal</span>

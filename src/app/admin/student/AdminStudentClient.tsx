@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { updateStudent, deleteStudent, bulkUpdateStudentClass } from "./actions";
 import toast from "react-hot-toast";
-import { Search, Edit2, Trash2, Download, Eye, EyeOff, Loader2, X, Save, User as UserIcon, Camera } from "lucide-react";
+import { Search, Edit2, Trash2, Download, Eye, EyeOff, Loader2, X, Save, User as UserIcon, Camera, Award } from "lucide-react";
+import Link from "next/link";
 import QRCode from "qrcode";
 import { getAvatarUrl } from "@/lib/avatar";
 import AdminReportButton from "@/components/AdminReportButton";
@@ -246,6 +247,13 @@ export default function AdminStudentClient({ initialStudents }: { initialStudent
                 classGroupLabel={classFilter === "ALL" ? "Semua Kelas" : `Kelas 6${classFilter}`}
                 buttonClassName="w-full sm:w-auto justify-center btn bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 shadow-md shadow-indigo-600/20 transition-all cursor-pointer"
               />
+              <Link
+                href="/admin/raport"
+                className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm rounded-xl shadow-md shadow-amber-500/20 transition-all"
+              >
+                <Award className="w-4 h-4" />
+                <span>Raport LMS</span>
+              </Link>
             </div>
           </div>
         </div>

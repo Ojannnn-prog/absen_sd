@@ -122,6 +122,9 @@ export async function updateTeacherProfile(data: {
     if (data.activeTitle !== undefined) updateData.activeTitle = data.activeTitle;
 
     if (data.password && data.password.trim() !== "") {
+      if (data.password.trim().length < 6) {
+        return { success: false, message: "Password baru minimal 6 karakter" };
+      }
       updateData.password = await hashPassword(data.password.trim());
     }
 

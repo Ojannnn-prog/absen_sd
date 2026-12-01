@@ -27,8 +27,11 @@ export async function updateStudent(id: string, data: {
       updateData.classGroup = data.classGroup;
     }
 
-    if (data.password) {
-      updateData.password = await hashPassword(data.password);
+    if (data.password && data.password.trim() !== "") {
+      if (data.password.trim().length < 6) {
+        return { success: false, message: "Password minimal 6 karakter" };
+      }
+      updateData.password = await hashPassword(data.password.trim());
     }
 
     await prisma.student.update({

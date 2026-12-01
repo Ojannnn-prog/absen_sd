@@ -6,6 +6,7 @@ import { revalidatePath } from "next/cache";
 
 export async function createResource(data: {
   title: string;
+  subject?: string;
   type: string;
   description: string;
   driveUrl: string;
@@ -25,6 +26,7 @@ export async function createResource(data: {
     await prisma.courseResource.create({
       data: {
         title: data.title,
+        subject: data.subject?.trim() || null,
         type: data.type,
         description: data.description,
         driveUrl: data.driveUrl,
@@ -38,6 +40,8 @@ export async function createResource(data: {
 
     revalidatePath("/admin/resources");
     revalidatePath("/student/course");
+    revalidatePath("/admin/raport");
+    revalidatePath("/teacher/raport");
     return { success: true };
   } catch (error: any) {
     console.error(error);
@@ -47,6 +51,7 @@ export async function createResource(data: {
 
 export async function updateResource(id: string, data: {
   title: string;
+  subject?: string;
   type: string;
   description: string;
   driveUrl: string;
@@ -66,6 +71,7 @@ export async function updateResource(id: string, data: {
       where: { id },
       data: {
         title: data.title,
+        subject: data.subject?.trim() || null,
         type: data.type,
         description: data.description,
         driveUrl: data.driveUrl,
@@ -78,6 +84,8 @@ export async function updateResource(id: string, data: {
 
     revalidatePath("/admin/resources");
     revalidatePath("/student/course");
+    revalidatePath("/admin/raport");
+    revalidatePath("/teacher/raport");
     return { success: true };
   } catch (error: any) {
     console.error(error);

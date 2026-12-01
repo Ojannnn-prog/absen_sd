@@ -4,6 +4,7 @@ import prisma from "@/lib/prisma";
 import { hashPassword } from "@/lib/auth";
 import { revalidatePath } from "next/cache";
 import { requireRole } from "@/lib/security";
+import { sanitizeAnnouncementHtml } from "@/lib/sanitize";
 import { randomBytes } from "node:crypto";
 
 export async function createStudent(formData: FormData) {
@@ -174,6 +175,9 @@ export async function updateStudent(id: string, formData: FormData) {
   }
 
   if (newPassword && newPassword.trim() !== "") {
+    if (newPassword.trim().length < 6) {
+      return { success: false, message: "Password baru minimal 6 karakter" };
+    }
     updateData.password = await hashPassword(newPassword.trim());
   }
 
@@ -217,6 +221,9 @@ export async function updateAdmin(id: string, formData: FormData) {
   }
 
   if (newPassword && newPassword.trim() !== "") {
+    if (newPassword.trim().length < 6) {
+      return { success: false, message: "Password baru minimal 6 karakter" };
+    }
     updateData.password = await hashPassword(newPassword.trim());
   }
 
@@ -235,15 +242,16 @@ export async function createAnnouncement(formData: FormData) {
   await requireRole("admin");
   const title = formData.get("title") as string;
   const content = formData.get("content") as string;
+  const cleanContent = sanitizeAnnouncementHtml(content);
 
-  if (!title || !content || content === "<p><br></p>") {
+  if (!title || !cleanContent || cleanContent === "<p><br></p>") {
     throw new Error("Judul dan isi pengumuman tidak boleh kosong");
   }
 
   await prisma.announcement.create({
     data: {
-      title,
-      content,
+      title: title.trim(),
+      content: cleanContent,
     }
   });
 

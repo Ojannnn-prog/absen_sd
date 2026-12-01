@@ -32,10 +32,22 @@ export default async function StudentCoursePage() {
   });
 
   const completedIds = progress.map(p => p.resourceId);
+  const passedQuizIds = new Set(quizAttempts.filter(q => q.passed).map(q => q.resourceId));
+
+  // Sanitasi soal: jangan pernah bocorkan correctAnswer ke browser sebelum siswa lulus quiz terkait
+  const safeResources = resources.map((res) => {
+    const hasPassed = passedQuizIds.has(res.id);
+    return {
+      ...res,
+      questions: res.questions.map(({ correctAnswer, ...rest }) =>
+        hasPassed ? { ...rest, correctAnswer } : rest
+      ),
+    };
+  });
 
   return (
     <div className={`theme-${student?.activeTheme || 'default'} animate-in fade-in duration-500 min-h-screen flex flex-col`}>
-      <CourseClient resources={resources} completedIds={completedIds} quizAttempts={quizAttempts} />
+      <CourseClient resources={safeResources} completedIds={completedIds} quizAttempts={quizAttempts} />
     </div>
   );
 }

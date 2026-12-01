@@ -1,8 +1,9 @@
 "use server";
 
-import prisma from "@/lib/prisma";
+import prisma, { Prisma } from "@/lib/prisma";
 import bcrypt from "bcryptjs";
 import { getSession } from "@/lib/auth";
+import { calculateStudentPoints } from "@/lib/points";
 
 const THEME_PRICES: Record<string, number> = {
   default: 0,
@@ -18,8 +19,8 @@ export async function updateStudentPassword(newPassword: string) {
       return { success: false, message: "Unauthorized" };
     }
 
-    if (newPassword.length < 4) {
-      return { success: false, message: "Password minimal 4 karakter." };
+    if (newPassword.length < 6) {
+      return { success: false, message: "Password minimal 6 karakter." };
     }
 
     const hashedPassword = await bcrypt.hash(newPassword, 10);
@@ -70,33 +71,42 @@ export async function buyTheme(themeId: string, _clientPrice: number) {
       return { success: false, message: "Tema tidak valid" };
     }
 
-    const student = await prisma.student.findUnique({
-      where: { id: session.id },
-      include: { attendances: true }
-    });
+    const txResult = await prisma.$transaction(async (tx) => {
+      const student = await tx.student.findUnique({
+        where: { id: session.id },
+        include: {
+          attendances: true,
+          studentProgress: true,
+          quizAttempts: true,
+        },
+      });
 
-    if (!student) return { success: false, message: "User not found" };
-
-    const totalPoints = (student.attendances.length * 10) - student.spentPoints;
-
-    if (totalPoints < price) {
-      return { success: false, message: "Poin tidak cukup!" };
-    }
-
-    if (student.unlockedThemes.includes(themeId)) {
-      return { success: false, message: "Tema sudah dibeli" };
-    }
-
-    await prisma.student.update({
-      where: { id: session.id },
-      data: {
-        spentPoints: { increment: price },
-        unlockedThemes: { push: themeId },
-        activeTheme: themeId // Langsung pakai setelah dibeli
+      if (!student) {
+        return { success: false as const, message: "User not found" };
       }
-    });
 
-    return { success: true };
+      if (student.unlockedThemes.includes(themeId)) {
+        return { success: false as const, message: "Tema sudah dibeli" };
+      }
+
+      const { rawBalance } = calculateStudentPoints(student);
+      if (rawBalance < price) {
+        return { success: false as const, message: "Poin tidak cukup!" };
+      }
+
+      await tx.student.update({
+        where: { id: session.id },
+        data: {
+          spentPoints: { increment: price },
+          unlockedThemes: { push: themeId },
+          activeTheme: themeId, // Langsung pakai setelah dibeli
+        },
+      });
+
+      return { success: true as const };
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
+
+    return txResult;
   } catch (error) {
     console.error("Error buying theme:", error);
     return { success: false, message: "Gagal membeli tema" };

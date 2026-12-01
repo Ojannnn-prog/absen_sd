@@ -26,6 +26,9 @@ export async function createTeacher(formData: FormData) {
       return { success: false, message: "Username sudah digunakan oleh guru lain." };
     }
 
+    if (passwordInput && passwordInput.trim() !== "" && passwordInput.trim().length < 6) {
+      return { success: false, message: "Password minimal 6 karakter" };
+    }
     const plainPassword = passwordInput && passwordInput.trim() !== "" 
       ? passwordInput.trim() 
       : randomBytes(6).toString("base64url").slice(0, 8);
@@ -81,6 +84,9 @@ export async function updateTeacher(id: string, formData: FormData) {
   if (classGroup) updateData.classGroup = classGroup;
 
   if (newPassword && newPassword.trim() !== "") {
+    if (newPassword.trim().length < 6) {
+      return { success: false, message: "Password baru minimal 6 karakter" };
+    }
     updateData.password = await hashPassword(newPassword.trim());
   }
 

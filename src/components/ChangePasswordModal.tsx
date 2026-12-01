@@ -12,8 +12,8 @@ export default function ChangePasswordModal() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (newPassword.length < 4) {
-      toast.error("Password minimal 4 karakter");
+    if (newPassword.length < 6) {
+      toast.error("Password minimal 6 karakter");
       return;
     }
 
@@ -70,12 +70,12 @@ export default function ChangePasswordModal() {
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     className="w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary focus:bg-white outline-none transition-all font-medium"
-                    placeholder="Masukkan password baru..."
+                    placeholder="Minimal 6 karakter..."
                     required
-                    minLength={4}
+                    minLength={6}
                   />
                 </div>
-                <p className="text-xs text-gray-500 mt-2">Buatlah password yang mudah diingat.</p>
+                <p className="text-xs text-gray-500 mt-2">Buatlah password minimal 6 karakter yang aman.</p>
               </div>
 
               <div className="flex gap-3">
@@ -88,7 +88,7 @@ export default function ChangePasswordModal() {
                 </button>
                 <button
                   type="submit"
-                  disabled={loading || newPassword.length < 4}
+                  disabled={loading || newPassword.length < 6}
                   className="flex-1 flex justify-center items-center gap-2 py-3 px-4 bg-primary hover:bg-primary-hover text-white font-bold rounded-xl transition-all shadow-md shadow-primary/20 disabled:opacity-50"
                 >
                   {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Simpan"}

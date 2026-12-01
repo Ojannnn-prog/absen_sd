@@ -2,6 +2,7 @@ import prisma from "@/lib/prisma";
 import { Bell, Trophy, AlertCircle, Calendar } from "lucide-react";
 import { format, addHours } from "date-fns";
 import { id } from "date-fns/locale";
+import { sanitizeAnnouncementHtml } from "@/lib/sanitize";
 
 
 export default async function AnnouncementBoard() {
@@ -61,7 +62,7 @@ export default async function AnnouncementBoard() {
                 
                 <div 
                   className="prose prose-sm prose-blue max-w-none text-gray-700 leading-relaxed break-words overflow-hidden"
-                  dangerouslySetInnerHTML={{ __html: ann.content }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeAnnouncementHtml(ann.content) }}
                 />
                 
                 <div className="flex items-center gap-1.5 mt-4 pt-3 border-t border-blue-100/50 text-[11px] text-gray-500 font-medium">

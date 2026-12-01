@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { submitQuiz } from "./actions";
 import toast from "react-hot-toast";
 import { Timer, CheckCircle2, XCircle, RefreshCcw, ArrowRight, Loader2, Award, PlayCircle } from "lucide-react";
@@ -15,6 +16,7 @@ export default function StudentQuizClient({
   attempts: any[];
   onNext?: () => void;
 }) {
+  const router = useRouter();
   const latestAttempt = attempts.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())[0];
   
   const [isStarted, setIsStarted] = useState(false);
@@ -65,6 +67,7 @@ export default function StudentQuizClient({
       if (res.success) {
         toast.success(res.passed ? "Selamat, Anda Lulus!" : "Belum Lulus, ayo coba lagi!", { id: "quiz" });
         setIsStarted(false);
+        router.refresh();
       } else {
         toast.error(res.message || "Gagal mengirim jawaban", { id: "quiz" });
       }
@@ -116,30 +119,36 @@ export default function StudentQuizClient({
           </div>
         </div>
 
-        <div className="card-soft p-6 bg-white">
-          <h3 className="font-bold text-xl mb-6 flex items-center gap-2">
-            <CheckCircle2 className="w-6 h-6 text-[var(--theme-primary,var(--color-primary))]" /> 
-            Kunci Jawaban & Refleksi
-          </h3>
-          <div className="flex flex-col gap-6">
-            {resource.questions.map((q: any, i: number) => (
-              <div key={q.id} className="p-4 border border-gray-100 rounded-2xl bg-gray-50">
-                <p className="font-bold text-gray-800 mb-3">{i + 1}. {q.text}</p>
-                <div className="flex flex-col gap-2 pl-4">
-                  <div className={`p-2 rounded-xl flex items-center gap-2 ${q.correctAnswer === 'A' ? 'bg-green-100 font-bold text-green-800' : 'text-gray-500'}`}>
-                    <span className="w-6 font-black">A.</span> {q.optionA} {q.correctAnswer === 'A' && <CheckCircle2 className="w-4 h-4 text-green-600" />}
-                  </div>
-                  <div className={`p-2 rounded-xl flex items-center gap-2 ${q.correctAnswer === 'B' ? 'bg-green-100 font-bold text-green-800' : 'text-gray-500'}`}>
-                    <span className="w-6 font-black">B.</span> {q.optionB} {q.correctAnswer === 'B' && <CheckCircle2 className="w-4 h-4 text-green-600" />}
-                  </div>
-                  <div className={`p-2 rounded-xl flex items-center gap-2 ${q.correctAnswer === 'C' ? 'bg-green-100 font-bold text-green-800' : 'text-gray-500'}`}>
-                    <span className="w-6 font-black">C.</span> {q.optionC} {q.correctAnswer === 'C' && <CheckCircle2 className="w-4 h-4 text-green-600" />}
+        {passed && resource.questions?.every((q: any) => Boolean(q.correctAnswer)) ? (
+          <div className="card-soft p-6 bg-white">
+            <h3 className="font-bold text-xl mb-6 flex items-center gap-2">
+              <CheckCircle2 className="w-6 h-6 text-[var(--theme-primary,var(--color-primary))]" /> 
+              Kunci Jawaban & Refleksi
+            </h3>
+            <div className="flex flex-col gap-6">
+              {resource.questions.map((q: any, i: number) => (
+                <div key={q.id} className="p-4 border border-gray-100 rounded-2xl bg-gray-50">
+                  <p className="font-bold text-gray-800 mb-3">{i + 1}. {q.text}</p>
+                  <div className="flex flex-col gap-2 pl-4">
+                    <div className={`p-2 rounded-xl flex items-center gap-2 ${q.correctAnswer === 'A' ? 'bg-green-100 font-bold text-green-800' : 'text-gray-500'}`}>
+                      <span className="w-6 font-black">A.</span> {q.optionA} {q.correctAnswer === 'A' && <CheckCircle2 className="w-4 h-4 text-green-600" />}
+                    </div>
+                    <div className={`p-2 rounded-xl flex items-center gap-2 ${q.correctAnswer === 'B' ? 'bg-green-100 font-bold text-green-800' : 'text-gray-500'}`}>
+                      <span className="w-6 font-black">B.</span> {q.optionB} {q.correctAnswer === 'B' && <CheckCircle2 className="w-4 h-4 text-green-600" />}
+                    </div>
+                    <div className={`p-2 rounded-xl flex items-center gap-2 ${q.correctAnswer === 'C' ? 'bg-green-100 font-bold text-green-800' : 'text-gray-500'}`}>
+                      <span className="w-6 font-black">C.</span> {q.optionC} {q.correctAnswer === 'C' && <CheckCircle2 className="w-4 h-4 text-green-600" />}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="card-soft p-6 bg-amber-50/60 border border-amber-200 text-amber-900 text-sm font-medium text-center">
+            Kunci jawaban hanya terbuka setelah Anda berhasil melampaui KKM (60). Pelajari kembali materi sebelumnya, lalu klik <strong>Ulangi Ujian</strong> untuk mencoba lagi!
+          </div>
+        )}
       </div>
     );
   }
@@ -167,7 +176,7 @@ export default function StudentQuizClient({
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="card-soft p-4 bg-white sticky top-20 z-20 flex justify-between items-center shadow-lg border-2 border-[var(--theme-primary,var(--color-primary))]/20">
+      <div className="card-soft p-4 bg-white sticky top-16 md:top-4 z-20 flex justify-between items-center shadow-lg border-2 border-[var(--theme-primary,var(--color-primary))]/20">
         <h3 className="font-bold text-gray-800">Ujian Berlangsung</h3>
         <div className={`flex items-center gap-2 px-4 py-2 rounded-xl font-black ${timeLeft < 300 ? 'bg-red-100 text-red-600 animate-pulse' : 'bg-blue-100 text-blue-700'}`}>
           <Timer className="w-5 h-5" />
