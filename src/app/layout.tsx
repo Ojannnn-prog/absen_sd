@@ -13,6 +13,8 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
   themeColor: "#4f46e5",
 };
 
@@ -65,12 +67,12 @@ export default async function RootLayout({
 
   return (
     <html lang="id" className={`${plusJakartaSans.variable}`}>
-      <body className="bg-bg-light min-h-screen flex flex-col font-sans text-gray-800 antialiased selection:bg-primary/20 selection:text-primary overflow-x-hidden">
+      <body className="bg-bg-light min-h-screen w-full max-w-full flex flex-col font-sans text-gray-800 antialiased selection:bg-primary/20 selection:text-primary overflow-x-clip">
         <ToastProvider />
         <CookieConsent />
         <Navbar role={session?.role || null}>
           {/* Main Content */}
-          <main className="flex-1 w-full max-w-7xl mx-auto p-4 sm:p-6 md:p-8">
+          <main className="flex-1 w-full min-w-0 max-w-7xl mx-auto px-3.5 py-4 sm:p-6 md:p-8">
             {children}
           </main>
 

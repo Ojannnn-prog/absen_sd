@@ -87,19 +87,19 @@ export default function StudentQuizClient({
   if (!isStarted && latestAttempt) {
     const passed = latestAttempt.passed;
     return (
-      <div className="flex flex-col gap-6">
-        <div className={`card-soft p-8 text-center flex flex-col items-center justify-center border-2 ${passed ? 'border-green-500/30 bg-green-50/30' : 'border-red-500/30 bg-red-50/30'}`}>
+      <div className="flex flex-col gap-6 w-full min-w-0">
+        <div className={`card-soft p-5 sm:p-8 text-center flex flex-col items-center justify-center border-2 ${passed ? 'border-green-500/30 bg-green-50/30' : 'border-red-500/30 bg-red-50/30'}`}>
           {passed ? (
-            <Award className="w-20 h-20 text-green-500 mb-4" />
+            <Award className="w-16 h-16 sm:w-20 sm:h-20 text-green-500 mb-4" />
           ) : (
-            <XCircle className="w-20 h-20 text-red-500 mb-4" />
+            <XCircle className="w-16 h-16 sm:w-20 sm:h-20 text-red-500 mb-4" />
           )}
-          <h2 className="text-3xl font-black text-gray-900 mb-2">Nilai Anda: {latestAttempt.score}</h2>
-          <p className="text-gray-600 font-medium mb-6">
+          <h2 className="text-2xl sm:text-3xl font-black text-gray-900 mb-2">Nilai Anda: {latestAttempt.score}</h2>
+          <p className="text-sm sm:text-base text-gray-600 font-medium mb-6">
             {passed ? "Luar biasa! Anda telah melampaui KKM (60) dan dinyatakan LULUS." : "Jangan menyerah! Nilai Anda masih di bawah KKM (60). Silakan pelajari letak kesalahan Anda dan coba lagi."}
           </p>
           
-          <div className="flex gap-4">
+          <div className="flex flex-wrap justify-center gap-3 w-full sm:w-auto">
             {!passed && (
               <button 
                 onClick={startQuiz}

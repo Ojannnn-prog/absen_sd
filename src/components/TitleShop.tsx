@@ -113,22 +113,22 @@ export default function TitleShop({ currentPoints, unlockedTitles, activeTitle, 
   };
 
   return (
-    <div className="card-soft p-6 md:p-8 relative overflow-hidden bg-white border-2 border-purple-100">
+    <div className="card-soft p-4 sm:p-6 md:p-8 relative overflow-hidden bg-white border-2 border-purple-100 w-full min-w-0">
       <div className="absolute top-0 right-0 w-64 h-64 bg-purple-400 opacity-5 blur-[100px] rounded-full pointer-events-none" />
       
-      <div className="flex justify-between items-center mb-8 relative z-10">
-        <h2 className="text-xl md:text-2xl font-black text-gray-900 flex items-center gap-2">
-          <Store className="w-7 h-7 text-purple-600" />
-          Toko Spesial
+      <div className="flex flex-wrap justify-between items-center gap-3 mb-6 sm:mb-8 relative z-10">
+        <h2 className="text-lg sm:text-xl md:text-2xl font-black text-gray-900 flex items-center gap-2">
+          <Store className="w-6 h-6 sm:w-7 sm:h-7 text-purple-600 shrink-0" />
+          <span>Toko Spesial</span>
         </h2>
-        <div className="bg-purple-50 border border-purple-100 px-4 py-1.5 rounded-full shadow-inner">
-          <span className="font-bold text-gray-500 mr-2 text-sm">Saldo Poin:</span>
-          <span className="font-black text-purple-600 text-lg">{points}</span>
+        <div className="bg-purple-50 border border-purple-100 px-3.5 py-1.5 rounded-full shadow-inner shrink-0">
+          <span className="font-bold text-gray-500 mr-1.5 text-xs sm:text-sm">Saldo Poin:</span>
+          <span className="font-black text-purple-600 text-base sm:text-lg">{points}</span>
         </div>
       </div>
 
       {/* Avatar Pass Section */}
-      <div className="mb-10 bg-gradient-to-br from-indigo-50 to-blue-50 p-6 rounded-2xl border-2 border-indigo-100 relative z-10 shadow-sm flex flex-col md:flex-row items-center md:items-start justify-between gap-6">
+      <div className="mb-8 sm:mb-10 bg-gradient-to-br from-indigo-50 to-blue-50 p-4 sm:p-6 rounded-2xl border-2 border-indigo-100 relative z-10 shadow-sm flex flex-col md:flex-row items-center md:items-start justify-between gap-4 sm:gap-6">
         <div className="flex-1">
           <h3 className="text-lg font-black text-indigo-900 flex items-center gap-2 mb-2">
             <UserCircle className="w-6 h-6 text-indigo-600" />

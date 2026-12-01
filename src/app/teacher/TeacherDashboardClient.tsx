@@ -29,10 +29,10 @@ export default function TeacherDashboardClient({ teacher, students, stats, annou
   const avatarUrl = getAvatarUrl(teacher.avatarConfig, teacher.profileImage, teacher.name, "P");
 
   return (
-    <div className="min-h-screen bg-gray-50/50 pb-16">
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-8">
+    <div className="w-full min-w-0 pb-10">
+      <div className="max-w-7xl mx-auto space-y-6 sm:space-y-8">
         {/* Header Banner */}
-        <div className="card-soft p-6 md:p-8 bg-gradient-to-br from-indigo-900 via-indigo-800 to-purple-900 text-white rounded-3xl shadow-xl relative overflow-hidden">
+        <div className="card-soft p-5 sm:p-6 md:p-8 bg-gradient-to-br from-indigo-900 via-indigo-800 to-purple-900 text-white rounded-3xl shadow-xl relative overflow-hidden">
           <div className="absolute -right-12 -bottom-12 w-64 h-64 bg-white/5 rounded-full blur-2xl pointer-events-none" />
           <div className="absolute right-20 top-0 w-32 h-32 bg-amber-400/10 rounded-full blur-xl pointer-events-none" />
 
@@ -283,7 +283,7 @@ export default function TeacherDashboardClient({ teacher, students, stats, annou
             <TeacherProfileEditor teacher={teacher} />
           </div>
         )}
-      </main>
+      </div>
     </div>
   );
 }

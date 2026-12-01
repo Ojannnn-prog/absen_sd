@@ -217,8 +217,8 @@ export default function AdminStudentClient({ initialStudents }: { initialStudent
   };
 
   return (
-    <div className="flex flex-col gap-6 w-full max-w-7xl mx-auto pb-10">
-      <div className="flex flex-col gap-4 bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+    <div className="flex flex-col gap-6 w-full min-w-0 max-w-7xl mx-auto pb-10">
+      <div className="flex flex-col gap-4 bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-gray-100">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
             <h1 className="text-2xl font-black text-gray-900">Kelola Data Siswa</h1>

@@ -41,13 +41,13 @@ export default function LeaderboardView() {
   }
 
   return (
-    <div className="card-soft p-6 md:p-8 bg-white border-2 border-yellow-400/20 shadow-xl relative overflow-hidden">
+    <div className="card-soft p-4 sm:p-6 md:p-8 bg-white border-2 border-yellow-400/20 shadow-xl relative overflow-hidden w-full min-w-0">
       <div className="absolute top-0 right-0 w-64 h-64 bg-yellow-400 opacity-5 blur-[100px] rounded-full pointer-events-none" />
       
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
-        <div className="flex items-center gap-3">
-          <Trophy className="w-8 h-8 text-yellow-500" />
-          <h2 className="text-2xl font-black text-gray-900 tracking-tight">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 sm:mb-6">
+        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <Trophy className="w-6 h-6 sm:w-8 sm:h-8 text-yellow-500 shrink-0" />
+          <h2 className="text-lg sm:text-2xl font-black text-gray-900 tracking-tight truncate">
             Top Global Server {classGroup === "ALL" ? "(Semua Kelas)" : `- Kelas 6${classGroup}`}
           </h2>
         </div>
@@ -86,8 +86,8 @@ export default function LeaderboardView() {
 
           // Avatar and Level are handled by AvatarFrame
           return (
-            <div key={student.id} className={`flex items-center gap-4 p-4 rounded-2xl border-2 transition-all ${bgClass}`}>
-              <div className={`font-black text-xl w-8 text-center ${isTop3 ? rankColor + " text-3xl" : "text-gray-400"}`}>
+            <div key={student.id} className={`flex items-center gap-2.5 sm:gap-4 p-3 sm:p-4 rounded-2xl border-2 transition-all min-w-0 ${bgClass}`}>
+              <div className={`font-black w-6 sm:w-8 text-center shrink-0 ${isTop3 ? rankColor + " text-lg sm:text-3xl" : "text-gray-400 text-sm sm:text-xl"}`}>
                 #{index + 1}
               </div>
               
@@ -95,34 +95,34 @@ export default function LeaderboardView() {
               <AvatarFrame 
                 student={student} 
                 totalScore={student.totalScore} 
-                className={`w-14 h-14 ${isTop3 ? 'ring-2 ring-offset-2 ' + (index === 0 ? 'ring-yellow-400' : index === 1 ? 'ring-slate-400' : 'ring-amber-600') : ''}`}
+                className={`w-11 h-11 sm:w-14 sm:h-14 ${isTop3 ? 'ring-2 ring-offset-2 ' + (index === 0 ? 'ring-yellow-400' : index === 1 ? 'ring-slate-400' : 'ring-amber-600') : ''}`}
               />
                 {isTop3 && (
-                  <div className="absolute -top-3 -right-3 bg-white rounded-full p-1 shadow-sm">
-                    <Crown className={`w-5 h-5 ${crownColor}`} />
+                  <div className="absolute -top-2 -right-2 sm:-top-3 sm:-right-3 bg-white rounded-full p-0.5 sm:p-1 shadow-sm">
+                    <Crown className={`w-3.5 h-3.5 sm:w-5 sm:h-5 ${crownColor}`} />
                   </div>
                 )}
               </div>
               
               <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <h3 className={`font-bold truncate ${isTop3 ? 'text-gray-900 text-lg' : 'text-gray-700'}`}>
+                <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                  <h3 className={`font-bold truncate max-w-full ${isTop3 ? 'text-gray-900 text-sm sm:text-lg' : 'text-gray-700 text-sm sm:text-base'}`}>
                     {student.name}
                   </h3>
-                  <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 bg-amber-50 text-amber-700 border border-amber-200 rounded-md shrink-0">
+                  <span className="text-[10px] font-extrabold uppercase px-1.5 sm:px-2 py-0.5 bg-amber-50 text-amber-700 border border-amber-200 rounded-md shrink-0">
                     6{student.classGroup || "A"}
                   </span>
-                  {isTop3 && <span className={`text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full border ${rankColor} bg-white shrink-0`}>{rankLabel}</span>}
+                  {isTop3 && <span className={`hidden sm:inline-block text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full border ${rankColor} bg-white shrink-0`}>{rankLabel}</span>}
                 </div>
                 {student.activeTitle && (
-                  <div className="text-xs font-bold text-blue-600 uppercase tracking-widest mt-0.5 truncate">
+                  <div className="text-[10px] sm:text-xs font-bold text-blue-600 uppercase tracking-wider sm:tracking-widest mt-0.5 truncate">
                     {student.activeTitle}
                   </div>
                 )}
               </div>
               
               <div className="text-right shrink-0">
-                <div className="font-black text-2xl text-gray-900 leading-none">{student.totalScore}</div>
+                <div className="font-black text-lg sm:text-2xl text-gray-900 leading-none">{student.totalScore}</div>
                 <div className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-1">Poin</div>
               </div>
             </div>

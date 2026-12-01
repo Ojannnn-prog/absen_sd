@@ -98,13 +98,13 @@ export default function CourseClient({ resources, completedIds: initialCompleted
   }
 
   return (
-    <div className="flex flex-col gap-6 w-full max-w-6xl mx-auto pb-10">
+    <div className="flex flex-col gap-6 w-full min-w-0 max-w-6xl mx-auto pb-10">
       {/* Header & Progress Bar */}
-      <div className="card-soft p-5 bg-white flex flex-col gap-4 lg:sticky lg:top-6 z-30">
-        <div className="flex justify-between items-center">
-          <div>
-            <h1 className="text-2xl font-extrabold text-gray-900 flex items-center gap-2">
-              Ruang Belajar <span className="bg-[var(--theme-primary,var(--color-primary))]/10 text-[var(--theme-primary,var(--color-primary))] px-3 py-1 rounded-full text-sm">Beta</span>
+      <div className="card-soft p-4 sm:p-5 bg-white flex flex-col gap-4 lg:sticky lg:top-6 z-30">
+        <div className="flex justify-between items-center gap-3">
+          <div className="min-w-0">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-gray-900 flex flex-wrap items-center gap-2">
+              <span>Ruang Belajar</span> <span className="bg-[var(--theme-primary,var(--color-primary))]/10 text-[var(--theme-primary,var(--color-primary))] px-3 py-0.5 rounded-full text-xs sm:text-sm">Beta</span>
             </h1>
             <p className="text-sm font-bold text-gray-500 mt-1">
               Progres Anda: {completedIds.length} dari {resources.length} Materi ({progressPercent}%)
@@ -128,9 +128,9 @@ export default function CourseClient({ resources, completedIds: initialCompleted
         </div>
       </div>
 
-      <div className="flex flex-col lg:flex-row gap-6">
+      <div className="flex flex-col lg:flex-row gap-6 w-full min-w-0">
         {/* Main Content Area (Video/Embed) */}
-        <div className="flex-1 flex flex-col gap-4">
+        <div className="flex-1 min-w-0 flex flex-col gap-4">
           {activeResource && activeResource.type === "Quiz" ? (
             <StudentQuizClient 
               resource={activeResource}

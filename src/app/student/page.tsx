@@ -79,9 +79,9 @@ export default async function StudentDashboard() {
   );
 
   return (
-    <div className={`theme-${student.activeTheme} flex flex-col gap-8 animate-in fade-in duration-500`}>
+    <div className={`theme-${student.activeTheme} flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-500 w-full min-w-0`}>
       {/* Gamification Header */}
-      <div className="card-soft p-6 md:p-8 flex flex-col md:flex-row items-center md:items-start gap-8 bg-gradient-to-r from-white to-[var(--theme-primary,var(--color-primary))]/5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border-2 border-transparent transition-all hover:border-[var(--theme-primary,var(--color-primary))]/20 relative overflow-hidden">
+      <div className="card-soft p-4 sm:p-6 md:p-8 flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-8 bg-gradient-to-r from-white to-[var(--theme-primary,var(--color-primary))]/5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border-2 border-transparent transition-all hover:border-[var(--theme-primary,var(--color-primary))]/20 relative overflow-hidden">
         
         {/* Decorative Background Glow */}
         <div className="absolute top-0 right-0 w-64 h-64 bg-[var(--theme-primary,var(--color-primary))] opacity-5 blur-[100px] rounded-full pointer-events-none" />
@@ -90,11 +90,11 @@ export default async function StudentDashboard() {
           <AvatarFrame 
             student={student} 
             totalScore={totalScore} 
-            className="w-32 h-32 md:w-40 md:h-40" 
+            className="w-28 h-28 sm:w-32 sm:h-32 md:w-40 md:h-40" 
           />
           {isProPlayer && (
-            <div className="absolute -top-4 -right-4 bg-gradient-to-br from-yellow-300 to-yellow-500 p-2.5 rounded-2xl shadow-lg transform rotate-12 hover:rotate-0 transition-transform cursor-help z-20" title="Player Aktif!">
-              <Crown className="w-8 h-8 text-white drop-shadow-md" />
+            <div className="absolute -top-2 -right-2 sm:-top-4 sm:-right-4 bg-gradient-to-br from-yellow-300 to-yellow-500 p-2 sm:p-2.5 rounded-2xl shadow-lg transform rotate-12 hover:rotate-0 transition-transform cursor-help z-20" title="Player Aktif!">
+              <Crown className="w-6 h-6 sm:w-8 sm:h-8 text-white drop-shadow-md" />
             </div>
           )}
         </div>
@@ -148,7 +148,7 @@ export default async function StudentDashboard() {
       </div>
 
       {/* KTA Card Section */}
-      <div className="card-soft p-6 md:p-8 flex flex-col items-center justify-center bg-white/50 backdrop-blur-sm border border-gray-100">
+      <div className="card-soft p-4 sm:p-6 md:p-8 flex flex-col items-center justify-center bg-white/50 backdrop-blur-sm border border-gray-100 w-full min-w-0">
         <StudentKTACard student={{
           name: student.name,
           studentCode: student.studentCode,
@@ -184,7 +184,7 @@ export default async function StudentDashboard() {
       />
 
       {/* Riwayat Nilai Ujian */}
-      <div className="card-soft p-6 md:p-8">
+      <div className="card-soft p-4 sm:p-6 md:p-8 w-full min-w-0">
         <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2 mb-6">
           <Award className="w-6 h-6 text-yellow-500" />
           Riwayat Nilai Ujian (Quiz)
@@ -239,7 +239,7 @@ export default async function StudentDashboard() {
       </div>
 
       {/* Riwayat Absensi */}
-      <div className="card-soft p-6 md:p-8">
+      <div className="card-soft p-4 sm:p-6 md:p-8 w-full min-w-0">
         <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2 mb-6">
           <History className="w-6 h-6 text-[var(--theme-primary,var(--color-primary))]" />
           Riwayat Kehadiran Terakhir

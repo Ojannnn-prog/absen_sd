@@ -193,11 +193,11 @@ export default function PlayStoreAppMarketplace({
       </div>
 
       {/* Main Play Store Card */}
-      <div className="bg-white rounded-3xl border border-gray-100 shadow-xl shadow-gray-200/50 p-6 sm:p-8 flex flex-col gap-8">
+      <div className="bg-white rounded-3xl border border-gray-100 shadow-xl shadow-gray-200/50 p-4 sm:p-8 flex flex-col gap-6 sm:gap-8 w-full min-w-0">
         {/* Header App Info */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-6">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
           <div className="relative shrink-0">
-            <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-white p-2.5 shadow-xl shadow-indigo-500/10 border border-gray-100 flex items-center justify-center overflow-hidden">
+            <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-3xl bg-white p-2 sm:p-2.5 shadow-xl shadow-indigo-500/10 border border-gray-100 flex items-center justify-center overflow-hidden">
               <img
                 src="/icon.svg"
                 alt="Logo Absensi SDN 231"
@@ -209,8 +209,8 @@ export default function PlayStoreAppMarketplace({
             </div>
           </div>
 
-          <div className="flex-1 min-w-0">
-            <h2 className="text-2xl sm:text-3xl font-black text-gray-900 tracking-tight leading-tight">
+          <div className="flex-1 w-full min-w-0">
+            <h2 className="text-xl sm:text-3xl font-black text-gray-900 tracking-tight leading-tight break-words">
               Absensi SDN 231 Sukaasih
             </h2>
             <div className="flex items-center gap-2 flex-wrap mt-1">
@@ -222,7 +222,7 @@ export default function PlayStoreAppMarketplace({
             </div>
 
             {/* Play Store Stats Badges Row */}
-            <div className="grid grid-cols-4 gap-2 sm:gap-4 mt-4 pt-4 border-t border-gray-100 text-center">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-4 pt-4 border-t border-gray-100 text-center">
               <div className="flex flex-col items-center">
                 <div className="flex items-center gap-1 font-black text-gray-900 text-sm sm:text-base">
                   <span>{stats.averageRating > 0 ? stats.averageRating : "0.0"}</span>
@@ -240,7 +240,7 @@ export default function PlayStoreAppMarketplace({
                 <span className="text-[11px] text-gray-400 font-medium">Unduhan</span>
               </div>
 
-              <div className="flex flex-col items-center border-l border-gray-100">
+              <div className="flex flex-col items-center sm:border-l border-gray-100">
                 <span className="font-black text-gray-900 text-sm sm:text-base">13.2 MB</span>
                 <span className="text-[11px] text-gray-400 font-medium">Ukuran APK</span>
               </div>
@@ -258,9 +258,9 @@ export default function PlayStoreAppMarketplace({
           <button
             onClick={handleDownloadClick}
             disabled={isDownloading}
-            className="flex-1 py-4 px-6 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-extrabold rounded-2xl shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-3 text-base sm:text-lg transition-all"
+            className="flex-1 py-3.5 sm:py-4 px-4 sm:px-6 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-extrabold rounded-2xl shadow-lg shadow-emerald-600/25 flex items-center justify-center flex-wrap gap-2 sm:gap-3 text-sm sm:text-lg transition-all"
           >
-            <Download className={`w-6 h-6 ${isDownloading ? "animate-bounce" : ""}`} />
+            <Download className={`w-5 h-5 sm:w-6 sm:h-6 shrink-0 ${isDownloading ? "animate-bounce" : ""}`} />
             <span>{isDownloading ? "Mengunduh File..." : "Download APK Langsung"}</span>
             <span className="text-xs bg-emerald-800/40 text-emerald-100 px-2 py-0.5 rounded-lg">13.2 MB</span>
           </button>
@@ -344,13 +344,13 @@ export default function PlayStoreAppMarketplace({
         </div>
 
         {/* 3 Step Installation Guide */}
-        <div className="bg-gray-50/80 rounded-2xl p-5 border border-gray-200/70 flex flex-col gap-4">
-          <div className="flex items-center justify-between">
+        <div className="bg-gray-50/80 rounded-2xl p-4 sm:p-5 border border-gray-200/70 flex flex-col gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-bold text-gray-900 text-sm sm:text-base flex items-center gap-2">
-              <Info className="w-4 h-4 text-indigo-600" />
-              Panduan Cepat Memasang APK di HP Android
+              <Info className="w-4 h-4 text-indigo-600 shrink-0" />
+              <span>Panduan Cepat Memasang APK di HP Android</span>
             </h3>
-            <span className="text-xs text-indigo-600 font-bold">3 Langkah Mudah</span>
+            <span className="text-xs text-indigo-600 font-bold shrink-0">3 Langkah Mudah</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">

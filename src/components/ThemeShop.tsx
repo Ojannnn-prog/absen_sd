@@ -67,13 +67,13 @@ export default function ThemeShop({
   };
 
   return (
-    <div className="card-soft p-6 border-2 border-[var(--theme-primary,var(--color-primary))] bg-white/80 backdrop-blur-sm">
-      <div className="flex items-center justify-between mb-6">
-        <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">
-          <ShoppingBag className="w-6 h-6 text-[var(--theme-primary,var(--color-primary))]" />
-          Toko Tema (Shop)
+    <div className="card-soft p-4 sm:p-6 border-2 border-[var(--theme-primary,var(--color-primary))] bg-white/80 backdrop-blur-sm w-full min-w-0">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <h2 className="text-lg sm:text-xl font-bold text-gray-900 flex items-center gap-2">
+          <ShoppingBag className="w-5 h-5 sm:w-6 sm:h-6 text-[var(--theme-primary,var(--color-primary))] shrink-0" />
+          <span>Toko Tema (Shop)</span>
         </h2>
-        <div className="px-4 py-1.5 bg-[var(--theme-primary,var(--color-primary))] text-white rounded-full font-bold shadow-md animate-pulse">
+        <div className="px-4 py-1.5 bg-[var(--theme-primary,var(--color-primary))] text-white rounded-full font-bold text-sm shadow-md animate-pulse shrink-0">
           {currentPoints} Poin
         </div>
       </div>

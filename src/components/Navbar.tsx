@@ -131,28 +131,29 @@ export default function Navbar({
   // Layout untuk pengunjung belum login (Publik: top bar bersih minimalis)
   if (!role) {
     return (
-      <div className="min-h-screen flex flex-col">
-        <header className="sticky top-0 z-40 w-full backdrop-blur-xl bg-white/80 border-b border-gray-100 px-4 sm:px-6 py-3.5 flex justify-between items-center gap-4">
-          <Link href="/" className="flex items-center gap-3 shrink-0">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-primary to-primary-hover flex items-center justify-center text-white font-black shadow-md shadow-primary/20 shrink-0">
+      <div className="min-h-screen w-full max-w-full flex flex-col overflow-x-clip">
+        <header className="sticky top-0 z-40 w-full max-w-full backdrop-blur-xl bg-white/85 border-b border-gray-100 px-3 sm:px-6 py-3 flex justify-between items-center gap-2 sm:gap-4">
+          <Link href="/" className="flex items-center gap-2 sm:gap-3 min-w-0 shrink">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-tr from-primary to-primary-hover flex items-center justify-center text-white text-xs sm:text-base font-black shadow-md shadow-primary/20 shrink-0">
               SD
             </div>
-            <span className="text-lg sm:text-xl font-extrabold text-text-header tracking-tight whitespace-nowrap">
+            <span className="text-sm sm:text-xl font-extrabold text-text-header tracking-tight truncate">
               SDN 231 Sukaasih
             </span>
           </Link>
 
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <Link
               href="/#app-marketplace"
-              className="text-xs sm:text-sm font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3.5 py-2 rounded-full border border-emerald-200/70 flex items-center gap-1.5 transition-colors whitespace-nowrap"
+              className="text-[11px] sm:text-sm font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-full border border-emerald-200/70 flex items-center gap-1 sm:gap-1.5 transition-colors whitespace-nowrap"
             >
-              <Smartphone className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>Download APK</span>
+              <Smartphone className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600 shrink-0" />
+              <span className="hidden min-[390px]:inline">Download APK</span>
+              <span className="min-[390px]:hidden">APK</span>
             </Link>
             <Link
               href="/login"
-              className="text-xs sm:text-sm font-bold text-primary hover:text-primary-hover px-4 py-2 rounded-full border border-primary/25 hover:bg-primary/5 transition-colors whitespace-nowrap"
+              className="text-[11px] sm:text-sm font-bold text-primary hover:text-primary-hover px-3 py-1.5 sm:px-4 sm:py-2 rounded-full border border-primary/25 hover:bg-primary/5 transition-colors whitespace-nowrap"
             >
               Login
             </Link>
@@ -208,11 +209,11 @@ export default function Navbar({
   };
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row bg-bg-light">
+    <div className="min-h-screen w-full max-w-full flex flex-col md:flex-row bg-bg-light overflow-x-clip">
       {(role === "teacher" || role === "student") && <ActivePing />}
 
       {/* Mobile Header Bar (< md) */}
-      <header className="md:hidden sticky top-0 z-40 w-full backdrop-blur-xl bg-white/90 border-b border-gray-100 px-4 py-3 flex items-center justify-between gap-3">
+      <header className="md:hidden sticky top-0 z-40 w-full max-w-full backdrop-blur-xl bg-white/90 border-b border-gray-100 px-3.5 py-3 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-primary to-primary-hover flex items-center justify-center text-white font-black text-sm shadow-sm shrink-0">
             SD

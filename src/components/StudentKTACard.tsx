@@ -203,16 +203,16 @@ export default function StudentKTACard({ student }: Props) {
   );
 
   return (
-    <div className="flex flex-col items-center gap-4">
-      <div className="w-full flex justify-between items-center mb-2">
+    <div className="w-full max-w-full flex flex-col items-center gap-4">
+      <div className="w-full flex flex-wrap justify-between items-center gap-2 mb-1 sm:mb-2">
         <h3 className="text-sm font-bold text-gray-500 uppercase tracking-widest flex items-center gap-2">
-          <CreditCard className="w-4 h-4" />
-          KTA Digital
+          <CreditCard className="w-4 h-4 shrink-0" />
+          <span>KTA Digital</span>
         </h3>
         <button
           onClick={handleDownloadPDF}
           disabled={isGenerating}
-          className="bg-[var(--theme-primary,var(--color-primary))] hover:opacity-90 text-white text-xs font-bold py-2 px-4 rounded-xl shadow-md transition-all flex items-center gap-2 disabled:opacity-70 disabled:cursor-wait"
+          className="bg-[var(--theme-primary,var(--color-primary))] hover:opacity-90 text-white text-xs font-bold py-2 px-4 rounded-xl shadow-md transition-all flex items-center gap-2 disabled:opacity-70 disabled:cursor-wait shrink-0"
         >
           {isGenerating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
           {isGenerating ? "Mencetak..." : "Cetak PDF"}
@@ -220,8 +220,8 @@ export default function StudentKTACard({ student }: Props) {
       </div>
 
       {/* Display UI (Visual only) */}
-      <div className="relative w-[300px] h-[189px] sm:w-[400px] sm:h-[252px] shadow-2xl rounded-2xl overflow-hidden shrink-0 group transition-transform hover:scale-[1.02] max-w-full">
-        <div className="absolute top-0 left-0 origin-top-left scale-[0.5] sm:scale-[0.6666] pointer-events-none" aria-hidden="true">
+      <div className="relative w-[264px] h-[166px] sm:w-[400px] sm:h-[252px] shadow-2xl rounded-2xl overflow-hidden shrink-0 group transition-transform hover:scale-[1.02] max-w-full">
+        <div className="absolute top-0 left-0 origin-top-left scale-[0.44] sm:scale-[0.6666] pointer-events-none" aria-hidden="true">
           <div className="w-[600px] h-[378px] bg-gray-50 relative overflow-hidden">
             {ktaContent}
           </div>

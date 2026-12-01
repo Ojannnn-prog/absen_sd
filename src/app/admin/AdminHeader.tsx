@@ -12,10 +12,10 @@ export default function AdminHeader({ admin, announcements = [] }: { admin: any,
   const [isAnnouncementOpen, setIsAnnouncementOpen] = useState(false);
 
   return (
-    <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+    <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-gray-100 w-full min-w-0">
       <div>
         <div className="flex items-center gap-3">
-          <h1 className="text-2xl font-extrabold text-text-header">Dashboard Admin</h1>
+          <h1 className="text-xl sm:text-2xl font-extrabold text-text-header">Dashboard Admin</h1>
           <div className="flex gap-1">
             <button 
               onClick={() => setIsEditOpen(true)}
@@ -36,7 +36,7 @@ export default function AdminHeader({ admin, announcements = [] }: { admin: any,
         <p className="text-text-body text-sm mt-1">Halo, {admin?.name || admin?.username || 'Admin'}</p>
       </div>
       
-      <div className="flex flex-wrap items-center gap-4">
+      <div className="flex flex-wrap items-center gap-2 sm:gap-3 w-full md:w-auto">
         <Link href="/admin/teacher" className="btn-primary bg-indigo-600 hover:bg-indigo-700 flex items-center gap-2">
           <GraduationCap className="w-4 h-4" /> Kelola Guru
         </Link>

@@ -20,6 +20,12 @@
   --font-sans: var(--font-jakarta);
 }
 
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 body {
   background-color: var(--color-background);
   color: var(--color-text-header);

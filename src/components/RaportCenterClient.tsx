@@ -270,9 +270,9 @@ export default function RaportCenterClient({ initialData }: Props) {
   ).length;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <div className="w-full min-w-0 max-w-7xl mx-auto pb-10 space-y-6">
       {/* Header Banner */}
-      <div className="card-soft p-6 md:p-8 bg-gradient-to-br from-indigo-900 via-indigo-800 to-violet-900 text-white rounded-3xl shadow-xl relative overflow-hidden">
+      <div className="card-soft p-5 sm:p-6 md:p-8 bg-gradient-to-br from-indigo-900 via-indigo-800 to-violet-900 text-white rounded-3xl shadow-xl relative overflow-hidden">
         <div className="absolute -right-12 -top-12 w-64 h-64 bg-white/5 rounded-full blur-2xl pointer-events-none" />
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
           <div className="space-y-2 max-w-2xl">

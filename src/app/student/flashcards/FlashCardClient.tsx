@@ -202,11 +202,11 @@ export default function FlashCardClient({
       `}</style>
 
       {/* Hero Banner Card — Selaras Soft UI Light */}
-      <div className="card-soft p-6 md:p-8 bg-gradient-to-r from-white via-[var(--theme-primary,var(--color-primary))]/5 to-cyan-50/40 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 relative overflow-hidden">
+      <div className="card-soft p-4 sm:p-6 md:p-8 bg-gradient-to-r from-white via-[var(--theme-primary,var(--color-primary))]/5 to-cyan-50/40 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 relative overflow-hidden">
         <div className="absolute -top-10 -right-10 w-64 h-64 bg-cyan-400/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
-          <div className="space-y-2.5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6 relative z-10">
+          <div className="space-y-2.5 min-w-0">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-50 border border-cyan-200/80 text-cyan-700 text-xs font-extrabold uppercase tracking-wider">
               <Layers className="w-3.5 h-3.5" />
               <span>Album Digital Siswa</span>
@@ -224,7 +224,7 @@ export default function FlashCardClient({
           </div>
 
           {/* Album Stats Counter */}
-          <div className="bg-white border-2 border-indigo-100 rounded-2xl p-4 sm:p-5 flex items-center gap-4 shrink-0 shadow-sm">
+          <div className="bg-white border-2 border-indigo-100 rounded-2xl p-4 sm:p-5 flex items-center gap-4 w-full md:w-auto shrink-0 shadow-sm">
             <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-cyan-500 to-indigo-600 flex items-center justify-center text-white font-black shadow-md shadow-indigo-500/20">
               <Layers className="w-7 h-7" />
             </div>
@@ -262,15 +262,15 @@ export default function FlashCardClient({
       </div>
 
       {/* Daily Claim Box */}
-      <div className="card-soft bg-gradient-to-r from-amber-50/80 via-white to-orange-50/70 border-2 border-amber-200/80 p-6 sm:p-8 shadow-sm relative overflow-hidden">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
-          <div className="flex items-start gap-4">
-            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-amber-100 border border-amber-200 text-amber-600 flex items-center justify-center shrink-0 shadow-xs">
-              <Gift className="w-8 h-8" />
+      <div className="card-soft bg-gradient-to-r from-amber-50/80 via-white to-orange-50/70 border-2 border-amber-200/80 p-4 sm:p-6 md:p-8 shadow-sm relative overflow-hidden">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6 relative z-10">
+          <div className="flex items-start gap-3.5 sm:gap-4 min-w-0">
+            <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-amber-100 border border-amber-200 text-amber-600 flex items-center justify-center shrink-0 shadow-xs">
+              <Gift className="w-6 h-6 sm:w-8 sm:h-8" />
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-xl sm:text-2xl font-black text-gray-900">
+                <h2 className="text-lg sm:text-2xl font-black text-gray-900">
                   Hadiah Kartu Harian (Daily Login)
                 </h2>
                 {status?.alreadyClaimedToday && (
@@ -289,14 +289,14 @@ export default function FlashCardClient({
             </div>
           </div>
 
-          <div className="shrink-0">
+          <div className="w-full md:w-auto shrink-0">
             {isAllOwned ? (
-              <div className="px-5 py-3 rounded-2xl bg-amber-100 border border-amber-200 text-amber-800 text-xs sm:text-sm font-bold flex items-center gap-2">
+              <div className="w-full md:w-auto justify-center px-5 py-3 rounded-2xl bg-amber-100 border border-amber-200 text-amber-800 text-xs sm:text-sm font-bold flex items-center gap-2">
                 <Trophy className="w-5 h-5" />
                 <span>Koleksi Master IT Selesai!</span>
               </div>
             ) : status?.alreadyClaimedToday ? (
-              <div className="px-5 py-3 rounded-2xl bg-gray-100 border border-gray-200 text-gray-600 text-xs sm:text-sm font-bold flex items-center gap-2">
+              <div className="w-full md:w-auto justify-center px-5 py-3 rounded-2xl bg-gray-100 border border-gray-200 text-gray-600 text-xs sm:text-sm font-bold flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                 <span>Kembali Lagi Besok</span>
               </div>
@@ -305,7 +305,7 @@ export default function FlashCardClient({
                 type="button"
                 onClick={handleClaimCard}
                 disabled={isClaiming}
-                className="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-500 hover:brightness-105 active:scale-95 text-white font-black text-sm transition-all shadow-lg shadow-amber-500/25 flex items-center gap-2.5 cursor-pointer disabled:opacity-60"
+                className="w-full md:w-auto justify-center px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-500 hover:brightness-105 active:scale-95 text-white font-black text-sm transition-all shadow-lg shadow-amber-500/25 flex items-center gap-2.5 cursor-pointer disabled:opacity-60"
               >
                 {isClaiming ? (
                   <Loader2 className="w-4 h-4 animate-spin" />

@@ -184,13 +184,13 @@ export default function GameLibraryClient({
       : "Junior Coder";
 
   return (
-    <div className="flex flex-col gap-8 pb-12">
+    <div className="flex flex-col gap-6 sm:gap-8 pb-12 w-full min-w-0">
       {/* Hero Banner Card — Selaras dengan Soft UI Light tema utama aplikasi */}
-      <div className="card-soft p-6 md:p-8 bg-gradient-to-r from-white via-[var(--theme-primary,var(--color-primary))]/5 to-amber-50/40 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 relative overflow-hidden">
+      <div className="card-soft p-4 sm:p-6 md:p-8 bg-gradient-to-r from-white via-[var(--theme-primary,var(--color-primary))]/5 to-amber-50/40 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 relative overflow-hidden">
         <div className="absolute -top-12 -right-12 w-56 h-56 bg-[var(--theme-primary,var(--color-primary))] opacity-5 blur-3xl rounded-full pointer-events-none" />
 
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
-          <div className="space-y-2.5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6 relative z-10">
+          <div className="space-y-2.5 min-w-0">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-amber-700 text-xs font-extrabold uppercase tracking-wider">
               <Gamepad2 className="w-3.5 h-3.5" />
               <span>Arena Belajar Interaktif</span>
@@ -204,7 +204,7 @@ export default function GameLibraryClient({
           </div>
 
           {/* Quick Player Rank Card */}
-          <div className="bg-white border-2 border-indigo-100 rounded-2xl p-4 sm:p-5 flex items-center gap-4 shrink-0 shadow-sm">
+          <div className="bg-white border-2 border-indigo-100 rounded-2xl p-4 sm:p-5 flex items-center gap-4 w-full md:w-auto shrink-0 shadow-sm">
             <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-400 to-orange-400 flex items-center justify-center text-white font-black shadow-md shadow-amber-400/25">
               <Award className="w-7 h-7" />
             </div>

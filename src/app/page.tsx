@@ -25,56 +25,56 @@ export default async function Home() {
   const { stats, reviews } = await getAppMarketplaceData();
 
   return (
-    <div className="flex flex-col gap-8 md:gap-12 animate-in fade-in duration-500">
+    <div className="flex flex-col gap-6 sm:gap-8 md:gap-12 animate-in fade-in duration-500 w-full min-w-0">
       {/* Hero Welcome & Quick Portal Section */}
-      <section className="flex flex-col lg:flex-row items-center justify-between gap-8 py-2">
-        <div className="flex-1 flex flex-col gap-5">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-            <img src="/icon.svg" alt="Logo Absensi" className="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-lg" />
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-medium text-text-header leading-tight">
+      <section className="flex flex-col lg:flex-row items-center justify-between gap-6 sm:gap-8 py-1 sm:py-2 w-full min-w-0">
+        <div className="flex-1 w-full min-w-0 flex flex-col gap-4 sm:gap-5">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
+            <img src="/icon.svg" alt="Logo Absensi" className="w-14 h-14 sm:w-20 sm:h-20 drop-shadow-lg shrink-0" />
+            <h1 className="text-2xl sm:text-4xl md:text-5xl font-medium text-text-header leading-tight">
               Absensi Cerdas dengan <strong className="font-extrabold text-text-header">QR Code & Wajah AI</strong>
             </h1>
           </div>
 
-          <p className="text-base sm:text-lg text-text-body max-w-xl">
+          <p className="text-sm sm:text-lg text-text-body max-w-xl leading-relaxed">
             Sistem presensi modern dan portal belajar SDN 231 Sukaasih. Kini hadir dalam versi web dan aplikasi mobile Android mandiri yang dapat dipasang langsung.
           </p>
           
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1 sm:pt-2">
             <Link 
               href="/login" 
-              className="btn-primary inline-flex items-center gap-2.5 px-6 py-3.5 text-sm sm:text-base font-bold shadow-lg shadow-primary/25 rounded-2xl hover:opacity-95 transition-all"
+              className="btn-primary w-full sm:w-auto justify-center inline-flex items-center gap-2.5 px-6 py-3.5 text-sm sm:text-base font-bold shadow-lg shadow-primary/25 rounded-2xl hover:opacity-95 transition-all"
             >
-              <LogIn className="w-5 h-5" />
-              Login Portal Web
-              <ArrowRight className="w-4 h-4 ml-0.5" />
+              <LogIn className="w-5 h-5 shrink-0" />
+              <span>Login Portal Web</span>
+              <ArrowRight className="w-4 h-4 ml-0.5 shrink-0" />
             </Link>
 
             <a 
               href="#app-marketplace" 
-              className="inline-flex items-center gap-2 px-6 py-3.5 text-sm sm:text-base font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-2xl border border-emerald-200/70 transition-colors shadow-sm"
+              className="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-6 py-3.5 text-sm sm:text-base font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-2xl border border-emerald-200/70 transition-colors shadow-sm"
             >
-              <Smartphone className="w-5 h-5" />
-              Download Aplikasi Android
+              <Smartphone className="w-5 h-5 shrink-0" />
+              <span>Download Aplikasi Android</span>
             </a>
           </div>
         </div>
 
-        <div className="w-full lg:w-1/3 min-w-0 sm:min-w-[300px]">
+        <div className="w-full lg:w-1/3 min-w-0 lg:min-w-[300px]">
           <CalendarWidget />
         </div>
       </section>
 
       {/* Play Store App Marketplace Section */}
-      <section id="app-marketplace" className="pt-4 border-t border-gray-100">
+      <section id="app-marketplace" className="w-full min-w-0 pt-4 border-t border-gray-100">
         <PlayStoreAppMarketplace initialStats={stats} initialReviews={reviews} />
       </section>
 
       {/* Main Dashboard Info & Leaderboard Section */}
-      <section className="pt-6 border-t border-gray-100 flex flex-col gap-8">
+      <section className="w-full min-w-0 pt-6 border-t border-gray-100 flex flex-col gap-6 sm:gap-8">
         <AnnouncementBoard />
         
-        <div className="w-full">
+        <div className="w-full min-w-0">
           <LeaderboardView />
         </div>
       </section>
